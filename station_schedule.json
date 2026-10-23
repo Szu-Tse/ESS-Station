@@ -1,0 +1,65 @@
+{
+    "_help": [
+        "functions: a subsequence name from the parameter file (param_path in test_config.json, incl. setup/teardown), or a single test_case_uid / test_case_name.",
+        "Entry can be a string or {\"name\": \"...\", \"skip\": true}.",
+        "timing: 'parallel' = run while the chamber step runs (after start_delay_s); 'after' = run after the chamber step finishes.",
+        "loop: true = (parallel only) repeat the functions until the chamber step finishes.",
+        "The next chamber step starts only after both the chamber step and its tests are done.",
+        "If the chamber cannot be reached (chamber_probe_timeout_s), all test cases in the parameter file are run in order (setup -> collection -> teardown), without the chamber."
+    ],
+    "chamber_ip": "192.168.121.100",
+    "chamber_port": 2049,
+    "test_config": "test_config.json",
+    "dry_run": false,
+    "simulate_chamber": false,
+    "chamber_probe_timeout_s": 3,
+    "schedule": {
+        "initial_test": {
+            "timing": "after",
+            "start_delay_s": 0,
+            "loop": false,
+            "functions": [
+                "power_on_validation",
+                "RVTESTREQ-4943_PZM_B_ETH_01",
+                "fetch_firmware",
+                "RVTESTREQ-4944_PZM_B_PZM"
+            ]
+        },
+        "ramp_down": {
+            "timing": "parallel",
+            "start_delay_s": 0,
+            "loop": false,
+            "functions": []
+        },
+        "low_temp_test": {
+            "timing": "parallel",
+            "start_delay_s": 300,
+            "loop": false,
+            "functions": []
+        },
+        "ramp_up": {
+            "timing": "parallel",
+            "start_delay_s": 0,
+            "loop": false,
+            "functions": []
+        },
+        "high_temp_test": {
+            "timing": "parallel",
+            "start_delay_s": 300,
+            "loop": false,
+            "functions": []
+        },
+        "return_ambient": {
+            "timing": "parallel",
+            "start_delay_s": 0,
+            "loop": false,
+            "functions": []
+        },
+        "final_verification": {
+            "timing": "after",
+            "start_delay_s": 0,
+            "loop": false,
+            "functions": []
+        }
+    }
+}
