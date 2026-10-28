@@ -30,7 +30,7 @@ loop: true  (只對 parallel 有效) 測項跑完若恆溫箱步驟還沒結束�
                      (沒填就用 schedule 裡出現過的所有 param json，去除重複)，電壓用最上方的 dut_voltage
 """
 
-__version__ = "2026.10.28"   # ESS_STATION.py 會檢查，檔案要一起更新
+__version__ = "2026.10.29"   # ESS_STATION.py 會檢查，檔案要一起更新
 
 import json
 import os
@@ -69,7 +69,9 @@ DEFAULT_SCHEDULE = {
     "_help": [
         "functions: split param json files (file name relative to param_dir, or a full path). Entry can be a string or {\"name\": \"...\", \"skip\": true}.",
         "dut_voltage (top): used when the chamber is not reachable, and for any step without its own dut_voltage.",
-        "dut_voltage (step): DUT input voltage for every param json in that chamber step.",
+        "dut_voltage (step): DUT input voltage for every param json in that chamber step. A list, e.g. [9, 14], runs all functions once per voltage.",
+        "functions entry dut_voltage: {\"name\": \"x.json\", \"dut_voltage\": 9} runs that param json only at its own voltage (a list = once per voltage).",
+        "checkpoints (ramp_down / ramp_up / return_ambient): [{\"name\": \"Checkpoint 1\", \"temp\": -10, \"dut_voltage\": 14, \"soak_min\": 0, \"tolerance\": 1.0, \"functions\": [...]}] - the ramp is split at each temp (same K/min); the chamber holds there, waits for actual temp, soaks, runs the checkpoint functions, then continues.",
         "timing: 'parallel' = run while the chamber step runs (after start_delay_s); 'after' = run after the chamber step finishes.",
         "loop: true = (parallel only) repeat the functions until the chamber step finishes.",
         "The next chamber step starts only after both the chamber step and its tests are done.",
@@ -608,7 +610,9 @@ class StationRunner:
             if not entries:                     # 沒填 → schedule 中所有出現過的 param json (去重複)
                 seen = set()
                 for key, _ in STEPS:
-                    for e in (sched.get(key) or {}).get("functions", []):
+                    st = sched.get(key) or {}
+                    for e in st.get("functions", []) + [f for cp in st.get("checkpoints") or []
+                                                        if isinstance(cp, dict) for f in cp.get("functions", [])]:
                         name = e.get("name") if isinstance(e, dict) else e
                         if isinstance(e, dict) and e.get("skip") is True:
                             continue
@@ -622,19 +626,34 @@ class StationRunner:
                               "voltage_text": fmt_volts(volts),
                               "nodes": self._nodes_for_voltages(entries, 0, STANDALONE_STEP_NAME, volts)})
         else:
-            for s_idx, (key, display) in enumerate(STEPS):
+            for key, display in STEPS:
                 cfg = sched.get(key) or {}
                 timing = str(cfg.get("timing", "parallel")).lower()
                 if timing not in ("parallel", "after"):
                     print(f"[WARN] {key}: unknown timing '{timing}', using 'parallel'")
                     timing = "parallel"
                 volts = voltage_list(cfg.get("dut_voltage"), self.top_voltages())
-                self.plan.append({
-                    "key": key, "name": display, "timing": timing,
-                    "start_delay_s": float(cfg.get("start_delay_s", 0) or 0),
-                    "loop": bool(cfg.get("loop", False)) and timing == "parallel",
-                    "voltages": volts, "voltage_text": fmt_volts(volts),
-                    "nodes": self._nodes_for_voltages(cfg.get("functions", []), s_idx, display, volts)})
+                common = {"key": key, "timing": timing,
+                          "start_delay_s": float(cfg.get("start_delay_s", 0) or 0),
+                          "loop": bool(cfg.get("loop", False)) and timing == "parallel",
+                          "functions": cfg.get("functions", []), "voltages": volts}
+                cps = self._checkpoints(key, cfg)
+                if not cps:
+                    self._add_step(dict(common, name=display, chamber=("step",)))
+                    continue
+                # 升降溫中途的 checkpoint：分段升降溫 → 到點持溫跑 checkpoint 測項 → 繼续下一段
+                prev = None                     # None = chamber_profile 的 start_temp / target_temp
+                for cp in cps:
+                    self._add_step(dict(common, name=f"{display} → {cp['temp']:g}°C",
+                                        chamber=("segment", prev, cp["temp"])))
+                    prev = cp["temp"]
+                    cp_volts = voltage_list(cp.get("dut_voltage"), volts)
+                    self._add_step({"key": key, "name": f"{cp['name']} @ {cp['temp']:g}°C",
+                                    "timing": "after", "start_delay_s": 0, "loop": False,
+                                    "functions": cp.get("functions", []), "voltages": cp_volts,
+                                    "chamber": ("hold", cp["temp"], cp.get("soak_min", 0),
+                                                float(cp.get("tolerance", 1.0)))})
+                self._add_step(dict(common, name=f"{display} → end", chamber=("segment", prev, None)))
             self.param_file = self.param_dir.name
 
         for s_idx, step in enumerate(self.plan):
@@ -645,21 +664,67 @@ class StationRunner:
             print(f"[WARN] limits_file not found: {self.limits_path}")
         return self.plan
 
+    RAMP_KEYS = ("ramp_down", "ramp_up", "return_ambient")
+
+    def _checkpoints(self, key, cfg):
+        """ramp 步驟的 checkpoints：依升降溫方向排序；不在 ramp 範圍內的會被忽略"""
+        raw = cfg.get("checkpoints") or []
+        if not raw:
+            return []
+        if key not in self.RAMP_KEYS:
+            print(f"[WARN] {key}: checkpoints only work on ramp steps {self.RAMP_KEYS}, ignored")
+            return []
+        prof = load_or_create_profile(self.profile_path).get(key, {})
+        start, end = float(prof.get("start_temp", 0)), float(prof.get("target_temp", 0))
+        lo, hi = min(start, end), max(start, end)
+        cps = []
+        for i, cp in enumerate(raw):
+            if not isinstance(cp, dict) or cp.get("skip") is True or "temp" not in cp:
+                continue
+            t = float(cp["temp"])
+            if not lo < t < hi:
+                print(f"[WARN] {key}: checkpoint {t:g}°C is outside {start:g} → {end:g}°C, ignored")
+                continue
+            cps.append(dict(cp, temp=t, name=str(cp.get("name") or f"Checkpoint {i + 1}")))
+        cps.sort(key=lambda c: c["temp"], reverse=end < start)
+        return cps
+
+    def _add_step(self, step):
+        s_idx = len(self.plan)
+        step["nodes"] = self._nodes_for_voltages(step.pop("functions"), s_idx, step["name"], step["voltages"])
+        used = list(dict.fromkeys(n["voltage"] for n in step["nodes"]))     # 實際用到的電壓 (依執行順序)
+        step["voltage_text"] = fmt_volts(used or step["voltages"])
+        self.plan.append(step)
+
     def _nodes_for_voltages(self, entries, s_idx, label, volts):
-        """dut_voltage 是清單時：整串 functions 依序每個電壓各跑一輪 (先全部 13.5 V，再全部 9 V ...)"""
+        """
+        dut_voltage 是清單時：整串 functions 依序每個電壓各跑一輪 (先全部 13.5 V，再全部 9 V ...)
+        個別項目寫 {"name": "...", "dut_voltage": 9} 時，該項目只用自己的電壓 (清單 = 依序各跑一次)，
+        放在第一輪的原位置，不會跟著步驟電壓重複跑
+        """
+        own = any(isinstance(e, dict) and e.get("dut_voltage") not in (None, "", []) for e in entries or [])
         nodes = []
         for v_idx, v in enumerate(volts):
-            nodes += self._build_nodes(entries, s_idx, label, v, tag=f"v{v_idx}", show_v=len(volts) > 1)
+            nodes += self._build_nodes(entries, s_idx, label, v, tag=f"v{v_idx}",
+                                       show_v=len(volts) > 1 or own, first_pass=v_idx == 0)
         return nodes
 
-    def _build_nodes(self, entries, s_idx, label, voltage, tag="v0", show_v=False):
+    def _build_nodes(self, entries, s_idx, label, voltage, tag="v0", show_v=False, first_pass=True):
         """functions → 每個 param json 一個節點 (沒有子節點)"""
         nodes = []
         for e_idx, entry in enumerate(entries or []):
             if isinstance(entry, dict):
                 name = str(entry.get("name") or entry.get("file") or "")
                 if entry.get("skip") is True:
-                    print(f"[SKIP] {label}: {name}")
+                    if first_pass:
+                        print(f"[SKIP] {label}: {name}")
+                    continue
+                if entry.get("dut_voltage") not in (None, "", []):
+                    if not first_pass:
+                        continue
+                    for o_idx, ov in enumerate(voltage_list(entry["dut_voltage"], [voltage])):
+                        nodes += [dict(n, id=f"{n['id']}.o{o_idx}") for n in
+                                  self._build_nodes([name], s_idx, label, ov, tag=f"{tag}.e{e_idx}", show_v=True)]
                     continue
             else:
                 name = str(entry)
@@ -773,6 +838,11 @@ class StationRunner:
             for idx, step in enumerate(self.plan):
                 params = profile[step["key"]]
                 target = params.get("temp", params.get("target_temp"))
+                ch = step.get("chamber", ("step",))
+                if ch[0] == "segment" and ch[2] is not None:
+                    target = ch[2]
+                elif ch[0] == "hold":
+                    target = ch[1]
                 self._cur_step = (step["name"], target)
                 self._run_step(idx, step, controller, params, sn)
         finally:
@@ -798,6 +868,35 @@ class StationRunner:
             raise RuntimeError(self.abort_reason or "Test aborted")
         self.emit(("chamber_done", 0, time.monotonic()))
 
+    def _chamber_action(self, controller, step, params):
+        """
+        ("step",)                      → chamber_control 原本的步驟 (initial_test / ramp_down ...)
+        ("segment", from, to)          → ramp 的一段：用原本整段的斜率 (K/min) 升降溫到 to (None = 終點)
+        ("hold", temp, soak_min, tol)  → checkpoint：設定 temp、等實際溫度到達 (±tol)、再持溫 soak_min 分鐘
+        """
+        ch = step.get("chamber", ("step",))
+        if ch[0] == "step":
+            getattr(controller, step["key"])(params)
+        elif ch[0] == "segment":
+            rate = controller._calculate_rate(params["start_temp"], params["target_temp"], params["duration"])
+            a = float(params["start_temp"] if ch[1] is None else ch[1])
+            b = float(params["target_temp"] if ch[2] is None else ch[2])
+            minutes = round(abs(b - a) / rate, 2) if rate else 0
+            up = b > a
+            cmd, word = ("11068", "Up") if up else ("11072", "Down")
+            print(f"\n=== {step['name']}: {a:g} → {b:g} °C at {rate} K/min ({minutes:g} min) ===")
+            controller._send_command(cmd, ["1", rate], f"Set Gradient {word} ({rate} K/min)")
+            controller._send_command("11001", ["1", b], "Set Target Temp")
+            controller._handle_duration(minutes)
+            controller._send_command(cmd, ["1", "0.0"], f"Reset Gradient {word}")
+        elif ch[0] == "hold":
+            temp, soak, tol = ch[1], ch[2], ch[3]
+            print(f"\n=== {step['name']}: hold {temp:g} °C ===")
+            controller._send_command("11001", ["1", temp], "Set Target Temp")
+            controller.wait_for_temp(target_temp=temp, tolerance=tol, poll_interval=5)
+            if soak:
+                controller._handle_duration(soak)
+
     def _run_step(self, idx, step, controller, params, sn):
         self.emit(("chamber_start", idx, time.monotonic()))
         chamber_done = threading.Event()
@@ -806,7 +905,7 @@ class StationRunner:
 
         def chamber_job():
             try:
-                getattr(controller, step["key"])(params)
+                self._chamber_action(controller, step, params)
             except StopRequested:
                 pass                        # Stop 按鈕：原因已記在 abort_reason
             except BaseException as e:      # noqa
@@ -827,7 +926,7 @@ class StationRunner:
                 self.emit(("chamber_wait", idx))
                 self._run_tests(idx, step, chamber_done, sn)
         else:
-            th = threading.Thread(target=chamber_job, daemon=True, name=f"chamber-{step['key']}")
+            th = threading.Thread(target=chamber_job, daemon=True, name=f"chamber-{idx}")
             th.start()
             if step["start_delay_s"] > 0:
                 print(f">> Tests for '{step['name']}' start in {step['start_delay_s']:g}s")

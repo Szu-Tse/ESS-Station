@@ -16,3 +16,6 @@ order,block,file,test_cases,skip,parallel
 15,HSD Safe State (HW Lock Off) Tests,ESS_15_hsd_safe_state_hw_lock_off_tests.json,9,,
 16,HSD Limp Home Tests,ESS_16_hsd_limp_home_tests.json,6,,
 17,Sleep Mode Tests,ESS_17_sleep_mode_tests.json,1,,
+18,ECU Boot Verification Tests,ESS_18_ecu_boot_verification.json,5,,
+19,PMIC Wake-Up Tests,ESS_19_pmic_wake_tests.json,11,,
+20,HSD 30A/90A/120A Static Load Verification (VNF1248F),ESS_20_hsd_30a_90a_120a_static_load_verification_vnf1248f.json,10,,

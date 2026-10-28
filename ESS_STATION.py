@@ -73,7 +73,7 @@ import customtkinter as ctk
 # 測項經 ras-https-bridge 執行：station_runner 會 import run_ras_sequence.py (需放在同一資料夾)
 # 版本檢查：ESS_STATION.py 與 station_runner.py / route_check.py / log_merge.py 必須是同一版，
 # 只換其中一個檔案會用到舊邏輯 (例如 dut_voltage 清單會出現 float() ... not list)
-APP_VERSION = "2026.10.28"
+APP_VERSION = "2026.10.29"
 
 
 def _check_versions():
@@ -597,7 +597,7 @@ class ChamberGUI(ctk.CTk):
         threading.Thread(target=job, daemon=True).start()
 
     def _render_plan(self, error=None):
-        """依 runner.plan 重建表格 (恆溫箱模式：7 個步驟；未連線：單一 No Chamber 區塊)"""
+        """依 runner.plan 重建表格 (恆溫箱模式：7 個步驟，ramp 有 checkpoint 時會再分段；未連線：單一 No Chamber 區塊)"""
         for child in self.table.winfo_children():
             child.destroy()
         self.node_views.clear()

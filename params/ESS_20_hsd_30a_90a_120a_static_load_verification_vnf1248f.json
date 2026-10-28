@@ -1,0 +1,105 @@
+{
+    "type": "sequence",
+    "name": "HSD 30A/90A/120A Static Load Verification (VNF1248F)",
+    "setup": {
+        "type": "subsequence",
+        "name": "Setup Subsequence",
+        "collection": [
+            {
+                "type": "test_case",
+                "test_case_name": "power_on_validation"
+            },
+            {
+                "type": "test_case",
+                "test_case_uid": "RVTESTREQ-4943_PZM_B_ETH_01"
+            },
+            {
+                "type": "test_case",
+                "test_case_name": "fetch_firmware"
+            },
+            {
+                "type": "test_case",
+                "test_case_uid": "RVTESTREQ-4944_PZM_B_PZM"
+            }
+        ],
+        "continue_on_error": false,
+        "stop_on_fail": true
+    },
+    "collection": [
+        {
+            "type": "subsequence",
+            "name": "HSD 30A/90A/120A Static Load Verification (VNF1248F)",
+            "collection": [
+                {
+                    "type": "test_case",
+                    "test_case_uid": "RVTESTREQ-4900_PZM_B_HSD_501,RVTESTREQ-4899_PZM_B_HSD_501,RVTESTREQ-4913_PZM_B_HSD_30A_01_nOUTST,RVTESTREQ-4904_PZM_B_HSD_30A_01_HSD_OPEN_LOAD_EN:STATIC",
+                    "continue_on_error": true
+                },
+                {
+                    "type": "test_case",
+                    "test_case_uid": "RVTESTREQ-4900_PZM_B_HSD_502,RVTESTREQ-4899_PZM_B_HSD_502,RVTESTREQ-4913_PZM_B_HSD_30A_02_nOUTST,RVTESTREQ-4904_PZM_B_HSD_30A_02_HSD_OPEN_LOAD_EN:STATIC",
+                    "continue_on_error": true
+                },
+                {
+                    "type": "test_case",
+                    "test_case_uid": "RVTESTREQ-4900_PZM_B_HSD_503,RVTESTREQ-4899_PZM_B_HSD_503,RVTESTREQ-4913_PZM_B_HSD_30A_03_nOUTST,RVTESTREQ-4904_PZM_B_HSD_30A_03_HSD_OPEN_LOAD_EN:STATIC",
+                    "continue_on_error": true
+                },
+                {
+                    "type": "test_case",
+                    "test_case_uid": "RVTESTREQ-4900_PZM_B_HSD_504,RVTESTREQ-4899_PZM_B_HSD_504,RVTESTREQ-4913_PZM_B_HSD_30A_04_nOUTST,RVTESTREQ-4904_PZM_B_HSD_30A_04_HSD_OPEN_LOAD_EN:STATIC",
+                    "continue_on_error": true
+                },
+                {
+                    "type": "test_case",
+                    "test_case_uid": "RVTESTREQ-4900_PZM_B_HSD_507,RVTESTREQ-4899_PZM_B_HSD_507,RVTESTREQ-4913_PZM_B_HSD_30A_07_nOUTST,RVTESTREQ-4904_PZM_B_HSD_30A_07_HSD_OPEN_LOAD_EN:STATIC",
+                    "continue_on_error": true
+                },
+                {
+                    "type": "test_case",
+                    "test_case_uid": "RVTESTREQ-4900_PZM_B_HSD_520,RVTESTREQ-4899_PZM_B_HSD_520,RVTESTREQ-4913_PZM_B_HSD_90A_01_nOUTST,RVTESTREQ-4904_PZM_B_HSD_90A_01_HSD_OPEN_LOAD_EN:STATIC",
+                    "continue_on_error": true
+                },
+                {
+                    "type": "test_case",
+                    "test_case_uid": "RVTESTREQ-4900_PZM_B_HSD_521,RVTESTREQ-4899_PZM_B_HSD_521,RVTESTREQ-4913_PZM_B_HSD_90A_02_nOUTST,RVTESTREQ-4904_PZM_B_HSD_90A_02_HSD_OPEN_LOAD_EN:STATIC",
+                    "continue_on_error": true
+                },
+                {
+                    "type": "test_case",
+                    "test_case_uid": "RVTESTREQ-4900_PZM_B_HSD_522,RVTESTREQ-4899_PZM_B_HSD_522,RVTESTREQ-4913_PZM_B_HSD_90A_03_nOUTST,RVTESTREQ-4904_PZM_B_HSD_90A_03_HSD_OPEN_LOAD_EN:STATIC",
+                    "continue_on_error": true
+                },
+                {
+                    "type": "test_case",
+                    "test_case_uid": "RVTESTREQ-4900_PZM_B_HSD_530,RVTESTREQ-4899_PZM_B_HSD_530,RVTESTREQ-4913_PZM_B_HSD_120A_01_nOUTST,RVTESTREQ-4904_PZM_B_HSD_120A_01_HSD_OPEN_LOAD_EN:STATIC",
+                    "continue_on_error": true
+                },
+                {
+                    "type": "test_case",
+                    "test_case_uid": "RVTESTREQ-4900_PZM_B_HSD_531,RVTESTREQ-4899_PZM_B_HSD_531,RVTESTREQ-4913_PZM_B_HSD_120A_02_nOUTST,RVTESTREQ-4904_PZM_B_HSD_120A_02_HSD_OPEN_LOAD_EN:STATIC",
+                    "continue_on_error": true
+                }
+            ],
+            "parallel": false,
+            "continue_on_error": true
+        }
+    ],
+    "teardown": {
+        "type": "subsequence",
+        "name": "Teardown Subsequence",
+        "collection": [
+            {
+                "type": "test_case",
+                "test_case_name": "uds_disconnect",
+                "continue_on_error": true
+            },
+            {
+                "type": "test_case",
+                "test_case_name": "power_off_ecu",
+                "continue_on_error": true
+            }
+        ],
+        "continue_on_error": true
+    }
+}
