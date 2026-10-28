@@ -55,26 +55,7 @@
     "annotate_test_case_temp": true,
     "dut_voltage": 13.5,
     "standalone_functions": [
-        "ESS_01_ethernet_tests.json",
-        "ESS_02_can_echo_tests.json",
-        "ESS_03_lin_echo_tests.json",
-        "ESS_04_spi_check_tests.json",
-        "ESS_05_sleep_wake_tests.json",
-        "ESS_06_current_measurement_tests.json",
-        "ESS_07_power_rail_monitoring_tests.json",
-        "ESS_08_pmic_status_tests.json",
-        "ESS_09_driver_junction_temp_tests.json",
-        "ESS_10_board_ntc_temp_tests.json",
-        "ESS_11_hsd_30a_90a_120a_output_outst_open_load_vnf1248f.json",
-        "ESS_12_hsd_driver_diagnostic_register_vnf1248f.json",
-        "ESS_13_hsd_fault_pin_tests.json",
-        "ESS_14_hsd_diagnostic_latch_tests.json",
-        "ESS_15_hsd_safe_state_hw_lock_off_tests.json",
-        "ESS_16_hsd_limp_home_tests.json",
-        "ESS_17_sleep_mode_tests.json",
-        "ESS_18_ecu_boot_verification.json",
-        "ESS_19_pmic_wake_tests.json",
-        "ESS_20_hsd_30a_90a_120a_static_load_verification_vnf1248f.json"
+        "ESS_00_all_tests.json"
     ],
     "schedule": {
         "initial_test": {

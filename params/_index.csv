@@ -1,4 +1,5 @@
 order,block,file,test_cases,skip,parallel
+0,"ESS All Tests (ESS_01~16, 18~20, 17 combined; for standalone)",ESS_00_all_tests.json,260,,
 1,Ethernet Tests,ESS_01_ethernet_tests.json,1,,
 2,CAN Echo Tests,ESS_02_can_echo_tests.json,8,,parallel
 3,LIN Echo Tests,ESS_03_lin_echo_tests.json,9,,parallel
