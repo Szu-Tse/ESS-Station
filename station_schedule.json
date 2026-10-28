@@ -1,65 +1,148 @@
 {
     "_help": [
-        "functions: a subsequence name from the parameter file (param_path in test_config.json, incl. setup/teardown), or a single test_case_uid / test_case_name.",
-        "Entry can be a string or {\"name\": \"...\", \"skip\": true}.",
+        "functions: split param json files (file name relative to param_dir, or a full path). Entry can be a string or {\"name\": \"...\", \"skip\": true}.",
+        "dut_voltage (top): used when the chamber is not reachable, and for any step without its own dut_voltage.",
+        "dut_voltage (step): DUT input voltage for that chamber step. A list, e.g. [13.5, 9], runs all functions once per voltage (all at 13.5 V, then all at 9 V).",
         "timing: 'parallel' = run while the chamber step runs (after start_delay_s); 'after' = run after the chamber step finishes.",
         "loop: true = (parallel only) repeat the functions until the chamber step finishes.",
         "The next chamber step starts only after both the chamber step and its tests are done.",
-        "If the chamber cannot be reached (chamber_probe_timeout_s), all test cases in the parameter file are run in order (setup -> collection -> teardown), without the chamber."
+        "If the chamber cannot be reached, standalone_functions run in order (empty = every param json used in schedule, duplicates removed) at the top dut_voltage.",
+        "customer_log_dir: folder where the station writes its result log (e.g. ..._PASS.json). Item time = trigger -> log file appears.",
+        "customer_log_watch: 'auto' = watchdog file events (pip install watchdog) + full scan every fallback_scan_s s as backup; 'poll' = full scan every second.",
+        "Merged log: merged_log_dir/{sn}_{datetime}_{PASS|FAIL|ERROR}.json (ERROR > FAIL > PASS).",
+        "temp_log_interval_s: read chamber actual temperature every N s during the run (0 = off). Saved in the merged log (ess.temperature_log, ess.runs[].chamber_temp, chamber_temp_c on every test_case) and as {sn}_{datetime}_temperature.csv (temp_log_csv).",
+        "stop_chamber_on_abort: when the test is stopped (Stop button / error), reset the ramp gradients and stop the chamber (14001 0).",
+        "route_check: before each Run, puts the entered SN into the \"sn\" field of dir\\sn-in.json (other fields are set by staff and kept), runs 'mis.exe -i sn-in.json -o sn-out.json' in dir and reads data[].flag: S = test, F = 'Route check fail' + msg. enabled=false skips it.",
+        "precheck_each_item / verify_staging: extra bridge checks before every param json (each bridge call takes ~2 s). Default false = faster; set true when troubleshooting."
     ],
     "chamber_ip": "192.168.121.100",
     "chamber_port": 2049,
-    "test_config": "test_config.json",
-    "dry_run": false,
     "simulate_chamber": false,
     "chamber_probe_timeout_s": 3,
+    "dry_run": false,
+    "bridge": "http://localhost:8080/v1",
+    "component": "vw_zonals/socket0/pzm_sequencer",
+    "operator": "IEC",
+    "limits_file": "pzm_limits.json",
+    "allow_missing_limits": false,
+    "param_dir": "params",
+    "customer_log_dir": "",
+    "customer_log_recursive": true,
+    "customer_log_watch": "auto",
+    "fallback_scan_s": 30,
+    "log_wait_s": 180,
+    "run_timeout_min": 60,
+    "poll_s": 2.0,
+    "precheck_each_item": false,
+    "verify_staging": false,
+    "merged_log_dir": "logs",
+    "merged_log_indent": 2,
+    "stop_on_fail": false,
+    "route_check": {
+        "enabled": true,
+        "dir": "C:\\MIS",
+        "exe": "mis.exe",
+        "input": "sn-in.json",
+        "output": "sn-out.json",
+        "timeout_s": 60
+    },
+    "temp_log_interval_s": 10,
+    "stop_chamber_on_abort": true,
+    "temp_log_csv": true,
+    "annotate_test_case_temp": true,
+    "dut_voltage": 13.5,
+    "standalone_functions": [
+        "ESS_01_ethernet_tests.json",
+        "ESS_02_can_echo_tests.json",
+        "ESS_03_lin_echo_tests.json",
+        "ESS_04_spi_check_tests.json",
+        "ESS_05_sleep_wake_tests.json",
+        "ESS_06_current_measurement_tests.json",
+        "ESS_07_power_rail_monitoring_tests.json",
+        "ESS_08_pmic_status_tests.json",
+        "ESS_09_driver_junction_temp_tests.json",
+        "ESS_10_board_ntc_temp_tests.json",
+        "ESS_11_hsd_30a_90a_120a_output_outst_open_load_vnf1248f.json",
+        "ESS_12_hsd_driver_diagnostic_register_vnf1248f.json",
+        "ESS_13_hsd_fault_pin_tests.json",
+        "ESS_14_hsd_diagnostic_latch_tests.json",
+        "ESS_15_hsd_safe_state_hw_lock_off_tests.json",
+        "ESS_16_hsd_limp_home_tests.json",
+        "ESS_17_sleep_mode_tests.json"
+    ],
     "schedule": {
         "initial_test": {
             "timing": "after",
             "start_delay_s": 0,
             "loop": false,
+            "dut_voltage": 13.5,
             "functions": [
-                "power_on_validation",
-                "RVTESTREQ-4943_PZM_B_ETH_01",
-                "fetch_firmware",
-                "RVTESTREQ-4944_PZM_B_PZM"
+                "ESS_01_ethernet_tests.json"
             ]
         },
         "ramp_down": {
             "timing": "parallel",
             "start_delay_s": 0,
             "loop": false,
-            "functions": []
+            "dut_voltage": 13.5,
+            "functions": [
+                "ESS_02_can_echo_tests.json",
+                "ESS_03_lin_echo_tests.json",
+                "ESS_04_spi_check_tests.json"
+            ]
         },
         "low_temp_test": {
             "timing": "parallel",
             "start_delay_s": 300,
             "loop": false,
-            "functions": []
+            "dut_voltage": 13.5,
+            "functions": [
+                "ESS_05_sleep_wake_tests.json",
+                "ESS_06_current_measurement_tests.json",
+                "ESS_07_power_rail_monitoring_tests.json"
+            ]
         },
         "ramp_up": {
             "timing": "parallel",
             "start_delay_s": 0,
             "loop": false,
-            "functions": []
+            "dut_voltage": 13.5,
+            "functions": [
+                "ESS_08_pmic_status_tests.json",
+                "ESS_09_driver_junction_temp_tests.json",
+                "ESS_10_board_ntc_temp_tests.json"
+            ]
         },
         "high_temp_test": {
             "timing": "parallel",
             "start_delay_s": 300,
             "loop": false,
-            "functions": []
+            "dut_voltage": 13.5,
+            "functions": [
+                "ESS_11_hsd_30a_90a_120a_output_outst_open_load_vnf1248f.json",
+                "ESS_12_hsd_driver_diagnostic_register_vnf1248f.json",
+                "ESS_13_hsd_fault_pin_tests.json"
+            ]
         },
         "return_ambient": {
             "timing": "parallel",
             "start_delay_s": 0,
             "loop": false,
-            "functions": []
+            "dut_voltage": 13.5,
+            "functions": [
+                "ESS_14_hsd_diagnostic_latch_tests.json",
+                "ESS_15_hsd_safe_state_hw_lock_off_tests.json"
+            ]
         },
         "final_verification": {
             "timing": "after",
             "start_delay_s": 0,
             "loop": false,
-            "functions": []
+            "dut_voltage": 13.5,
+            "functions": [
+                "ESS_16_hsd_limp_home_tests.json",
+                "ESS_17_sleep_mode_tests.json"
+            ]
         }
     }
 }

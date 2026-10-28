@@ -1,0 +1,75 @@
+{
+    "type": "sequence",
+    "name": "PMIC Status Tests",
+    "setup": {
+        "type": "subsequence",
+        "name": "Setup Subsequence",
+        "collection": [
+            {
+                "type": "test_case",
+                "test_case_name": "power_on_validation"
+            },
+            {
+                "type": "test_case",
+                "test_case_uid": "RVTESTREQ-4943_PZM_B_ETH_01"
+            },
+            {
+                "type": "test_case",
+                "test_case_name": "fetch_firmware"
+            },
+            {
+                "type": "test_case",
+                "test_case_uid": "RVTESTREQ-4944_PZM_B_PZM"
+            }
+        ],
+        "continue_on_error": false,
+        "stop_on_fail": true
+    },
+    "collection": [
+        {
+            "type": "subsequence",
+            "name": "PMIC Status Tests",
+            "parallel": false,
+            "continue_on_error": true,
+            "collection": [
+                {
+                    "type": "test_case",
+                    "test_case_uid": "RVTESTREQ-4920_PZM_B_PMIC_01_HIGH,RVTESTREQ-4920_PZM_B_PMIC_01_LOW",
+                    "continue_on_error": true
+                },
+                {
+                    "type": "test_case",
+                    "test_case_uid": "RVTESTREQ-4929_PZM_B_PMIC_01",
+                    "continue_on_error": true
+                },
+                {
+                    "type": "test_case",
+                    "test_case_uid": "RVTESTREQ-4980_PZM_B_PMIC_WDI",
+                    "continue_on_error": true
+                },
+                {
+                    "type": "test_case",
+                    "test_case_uid": "RVTESTREQ-4979_PZM_B_PMIC_nMPS",
+                    "continue_on_error": true
+                }
+            ]
+        }
+    ],
+    "teardown": {
+        "type": "subsequence",
+        "name": "Teardown Subsequence",
+        "collection": [
+            {
+                "type": "test_case",
+                "test_case_name": "uds_disconnect",
+                "continue_on_error": true
+            },
+            {
+                "type": "test_case",
+                "test_case_name": "power_off_ecu",
+                "continue_on_error": true
+            }
+        ],
+        "continue_on_error": true
+    }
+}
