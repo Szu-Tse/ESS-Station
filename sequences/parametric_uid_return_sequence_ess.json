@@ -1,0 +1,1130 @@
+{
+    "type": "sequence",
+    "name": "all parametric",
+    "setup": {
+        "type": "subsequence",
+        "name": "Setup Subsequence",
+        "collection": [
+            {
+                "type": "test_case",
+                "test_case_name": "power_on_validation"
+            },
+            {
+                "type": "test_case",
+                "test_case_uid": "RVTESTREQ-4943_PZM_B_ETH_01"
+            },
+            {
+                "type": "test_case",
+                "test_case_name": "fetch_firmware"
+            },
+            {
+                "type": "test_case",
+                "test_case_uid": "RVTESTREQ-4944_PZM_B_PZM"
+            }
+        ],
+        "continue_on_error": false,
+        "stop_on_fail": true
+    },
+    "collection": [
+        {
+            "type": "subsequence",
+            "name": "Startup Tests",
+            "parallel": false,
+            "collection": [
+                {
+                    "type": "subsequence",
+                    "name": "SpiCheck Tests",
+                    "parallel": true,
+                    "collection": [
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4897_PZM_B_CAN_05",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4897_PZM_B_FB_02",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4897_PZM_B_FB_03",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4897_PZM_B_FB_04",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4897_PZM_B_FB_05",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4897_PZM_B_FB_06",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4897_PZM_B_FB_07",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4897_PZM_B_FB_08",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4897_PZM_B_FB_09",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4897_PZM_B_HSD_5A_4CH_01",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4897_PZM_B_HSD_5A_4CH_02",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4897_PZM_B_HSD_5A_4CH_03",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4897_PZM_B_HSD_5A_4CH_04",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4897_PZM_B_HSD_5A_4CH_05",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4897_PZM_B_HSD_5A_4CH_06",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4897_PZM_B_HSD_5A_4CH_07",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4897_PZM_B_HSD_5A_4CH_08",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4897_PZM_B_HSD_5A_4CH_09",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4897_PZM_B_HSD_5A_4CH_10",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4897_PZM_B_HSD_5A_4CH_11",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4897_PZM_B_HSD_5A_4CH_12",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4897_PZM_B_HSD_5A_4CH_13",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4897_PZM_B_HSD_5A_4CH_14",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4897_PZM_B_HSD_5A_4CH_15",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4897_PZM_B_HSD_5A_4CH_16",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4897_PZM_B_HSD_8A_2CH_01",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4897_PZM_B_HSD_8A_2CH_02",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4897_PZM_B_HSD_8A_2CH_03",
+                            "continue_on_error": true,
+                            "skip": false
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4897_PZM_B_HSD_8CH_01",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4897_PZM_B_HSD_8CH_02",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4897_PZM_B_HSD_8CH_03",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4897_PZM_B_HSD_20A_2CH_01",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4897_PZM_B_HSD_20A_2CH_02",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4897_PZM_B_HSD_20A_2CH_03",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4897_PZM_B_HSD_20A_2CH_04",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4897_PZM_B_HSD_20A_2CH_05",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4897_PZM_B_HSD_20A_2CH_06",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4897_PZM_B_HSD_20A_2CH_07",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4897_PZM_B_HSD_20A_2CH_08",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4897_PZM_B_HSD_30A_01",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4897_PZM_B_HSD_30A_02",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4897_PZM_B_HSD_30A_03",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4897_PZM_B_HSD_30A_04",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4897_PZM_B_HSD_30A_07",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4897_PZM_B_HSD_90A_01",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4897_PZM_B_HSD_90A_02",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4897_PZM_B_HSD_90A_03",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4897_PZM_B_HSD_120A_01",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4897_PZM_B_HSD_120A_02",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4897_PZM_B_LIN_4CH_01",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4897_PZM_B_MSDI_01",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4897_PZM_B_PLC_01",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4897_PZM_B_PMIC_01",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4897_PZM_B_PSI5_2CH_01",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4897_PZM_B_U_SECUREELEMENT",
+                            "continue_on_error": true
+                        }
+                    ],
+                    "continue_on_error": true
+                },
+                {
+                    "type": "subsequence",
+                    "name": "SpiCheckWithWrite Tests",
+                    "parallel": true,
+                    "collection": [
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4898_PZM_B_IOX_01",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4898_PZM_B_IOX_02",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4898_PZM_B_IOX_03",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4898_PZM_B_IOX_04",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4898_PZM_B_IOX_05",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4898_PZM_B_IOX_06",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4898_PZM_B_IOX_07",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4898_PZM_B_IOX_08",
+                            "continue_on_error": true
+                        }
+                    ],
+                    "continue_on_error": true
+                },
+                {
+                    "type": "subsequence",
+                    "name": "ReadThermistorTemp Tests",
+                    "parallel": true,
+                    "collection": [
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4991_PZM_B_HSD_501_NTC",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4991_PZM_B_HSD_502_NTC",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4991_PZM_B_HSD_503_NTC",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4991_PZM_B_HSD_504_NTC",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4991_PZM_B_HSD_507_NTC",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4991_PZM_B_HSD_520_NTC",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4991_PZM_B_HSD_521_NTC",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4991_PZM_B_HSD_522_NTC",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4991_PZM_B_HSD_530_NTC",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4991_PZM_B_HSD_531_NTC",
+                            "continue_on_error": true
+                        }
+                    ],
+                    "continue_on_error": true
+                },
+                {
+                    "type": "subsequence",
+                    "name": "SentSupplyVoltageCheck Tests",
+                    "parallel": true,
+                    "collection": [
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4914_PZM_B_SENT_01",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4914_PZM_B_SENT_02",
+                            "continue_on_error": true
+                        }
+                    ],
+                    "continue_on_error": true
+                }
+            ]
+        },
+        {
+            "type": "subsequence",
+            "name": "PTCAN1473AInhTest Tests",
+            "collection": [
+                {
+                    "type": "test_case",
+                    "test_case_uid": "RVTESTREQ-4990_PZM_B_CAN_02_nWAKE_MON_HIGH,RVTESTREQ-4909_PZM_B_CAN_02_nWAKE_MON_LOW",
+                    "continue_on_error": true
+                },
+                {
+                    "type": "test_case",
+                    "test_case_uid": "RVTESTREQ-4990_PZM_B_CAN_03_nWAKE_MON_HIGH,RVTESTREQ-4909_PZM_B_CAN_03_nWAKE_MON_LOW",
+                    "continue_on_error": true
+                },
+                {
+                    "type": "test_case",
+                    "test_case_uid": "RVTESTREQ-4990_PZM_B_CAN_04_nWAKE_MON_HIGH,RVTESTREQ-4909_PZM_B_CAN_04_nWAKE_MON_LOW",
+                    "continue_on_error": true
+                },
+                {
+                    "type": "test_case",
+                    "test_case_uid": "RVTESTREQ-4990_PZM_B_CAN_06_nWAKE_MON_HIGH,RVTESTREQ-4909_PZM_B_CAN_06_nWAKE_MON_LOW",
+                    "continue_on_error": true
+                }
+            ],
+            "continue_on_error": true
+        },
+        {
+            "type": "subsequence",
+            "name": "lin2chInhTest Tests",
+            "collection": [
+                {
+                    "type": "test_case",
+                    "test_case_uid": "RVTESTREQ-4990_PZM_B_LIN_2CH_01_INH_HIGH,RVTESTREQ-4909_PZM_B_LIN_2CH_01_INH_LOW,RVTESTREQ-4910_PZM_B_LIN_2CH_01_EN1,RVTESTREQ-4910_PZM_B_LIN_2CH_01_EN2",
+                    "continue_on_error": true
+                },
+                {
+                    "type": "test_case",
+                    "test_case_uid": "RVTESTREQ-4990_PZM_B_LIN_2CH_02_INH_HIGH,RVTESTREQ-4909_PZM_B_LIN_2CH_02_INH_LOW,RVTESTREQ-4910_PZM_B_LIN_2CH_02_EN1,RVTESTREQ-4910_PZM_B_LIN_2CH_02_EN2",
+                    "continue_on_error": true
+                }
+            ],
+            "continue_on_error": true
+        },
+        {
+            "type": "subsequence",
+            "name": "LinQUALSJA1124InhTest Tests",
+            "collection": [
+                {
+                    "type": "test_case",
+                    "test_case_uid": "RVTESTREQ-4990_PZM_B_LIN_4CH_01_INHN_MON_HIGH,RVTESTREQ-4909_PZM_B_LIN_4CH_01_INHN_MON_LOW",
+                    "continue_on_error": true
+                }
+            ],
+            "continue_on_error": true
+        },
+        {
+            "type": "subsequence",
+            "name": "LinQUALSJA1124IntnTest Tests",
+            "collection": [
+                {
+                    "type": "test_case",
+                    "test_case_uid": "RVTESTREQ-4962_PZM_B_LIN_INTN",
+                    "continue_on_error": true
+                }
+            ],
+            "continue_on_error": true
+        },
+        {
+            "type": "subsequence",
+            "name": "Plc Qca Tests",
+            "collection": [
+                {
+                    "type": "test_case",
+                    "test_case_uid": "RVTESTREQ-4943_PZM_B_PLC_01",
+                    "continue_on_error": true
+                },
+                {
+                    "type": "test_case",
+                    "test_case_uid": "RVTESTREQ-4902_PZM_B_PILOT_OW_DIAG_EN",
+                    "continue_on_error": true
+                },
+                {
+                    "type": "test_case",
+                    "test_case_uid": "RVTESTREQ-4982_PZM_B_PILOT_OW_DIAG_EN",
+                    "continue_on_error": true,
+                    "skip": false
+                },
+                {
+                    "type": "test_case",
+                    "test_case_uid": "RVTESTREQ-4961_PZM_B_PLC_01",
+                    "continue_on_error": true
+                },
+                {
+                    "type": "test_case",
+                    "test_case_uid": "RVTESTREQ-4970_PZM_B_PLC_01",
+                    "continue_on_error": true
+                },
+                {
+                    "type": "test_case",
+                    "test_case_uid": "RVTESTREQ-4963_PZM_B_QCA7006_nRESET_L",
+                    "continue_on_error": true
+                }
+            ],
+            "continue_on_error": true
+        },
+        {
+            "type": "subsequence",
+            "name": "Eth88q1110NResetCheck Tests",
+            "collection": [
+                {
+                    "type": "test_case",
+                    "test_case_uid": "RVTESTREQ-4963_PZM_B_ETH_nRESET",
+                    "continue_on_error": true
+                }
+            ],
+            "continue_on_error": true
+        },
+        {
+            "type": "subsequence",
+            "name": "miniDCDC - Shunt Current Sense",
+            "collection": [
+                {
+                    "type": "test_case",
+                    "test_case_uid": "RVTESTREQ-4977_PZM_B_MINIDCDC_INPUT,RVTESTREQ-4955_PZM_B_MINIDCDC_INPUT",
+                    "continue_on_error": true
+                }
+            ],
+            "continue_on_error": true
+        },
+        {
+            "type": "subsequence",
+            "name": "miniDCDC - HSD DIAG Verification",
+            "collection": [
+                {
+                    "type": "test_case",
+                    "test_case_uid": "RVTESTREQ-4976_PZM_B_MINIDCDC_FR_DIAG",
+                    "continue_on_error": true
+                }
+            ],
+            "continue_on_error": true
+        },
+        {
+            "type": "subsequence",
+            "name": "FB DRV8714 - IN1 and DRVOFF Pin Verification",
+            "collection": [
+                {
+                    "type": "test_case",
+                    "test_case_uid": "RVTESTREQ-4917_PZM_B_FB_10A_01_DRVOFF_nFLT",
+                    "continue_on_error": true
+                },
+                {
+                    "type": "test_case",
+                    "test_case_uid": "RVTESTREQ-4967_PZM_B_FB_10A_01_BRAKE",
+                    "continue_on_error": true
+                },
+                {
+                    "type": "subsequence",
+                    "name": "DRVOFF Pin",
+                    "collection": [
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4917_PZM_B_FB_02:DRVOFF",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4917_PZM_B_FB_03:DRVOFF",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4917_PZM_B_FB_04:DRVOFF",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4917_PZM_B_FB_05:DRVOFF",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4917_PZM_B_FB_06:DRVOFF",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4917_PZM_B_FB_07:DRVOFF",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4917_PZM_B_FB_08:DRVOFF",
+                            "continue_on_error": true
+                        }
+                    ]
+                },
+                {
+                    "type": "subsequence",
+                    "name": "IN1 Pin",
+                    "collection": [
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4917_PZM_B_FB_02:IN1",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4917_PZM_B_FB_03:IN1",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4917_PZM_B_FB_04:IN1",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4917_PZM_B_FB_05:IN1",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4917_PZM_B_FB_06:IN1",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4917_PZM_B_FB_07:IN1",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4917_PZM_B_FB_08:IN1",
+                            "continue_on_error": true
+                        }
+                    ]
+                }
+            ],
+            "continue_on_error": true
+        },
+        {
+            "type": "subsequence",
+            "name": "MSDI TIC12400Q - External HSD Wetting Check",
+            "collection": [
+                {
+                    "type": "test_case",
+                    "test_case_uid": "RVTESTREQ-4981_PZM_B_HSD_111",
+                    "continue_on_error": true
+                }
+            ],
+            "continue_on_error": true
+        },
+        {
+            "type": "subsequence",
+            "name": "Startup Tests",
+            "parallel": false,
+            "collection": [
+                {
+                    "type": "subsequence",
+                    "name": "SpiCheck Tests",
+                    "parallel": true,
+                    "collection": [
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4897_PZM_B_CAN_05",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4897_PZM_B_FB_02",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4897_PZM_B_FB_03",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4897_PZM_B_FB_04",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4897_PZM_B_FB_05",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4897_PZM_B_FB_06",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4897_PZM_B_FB_07",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4897_PZM_B_FB_08",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4897_PZM_B_FB_09",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4897_PZM_B_HSD_5A_4CH_01",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4897_PZM_B_HSD_5A_4CH_02",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4897_PZM_B_HSD_5A_4CH_03",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4897_PZM_B_HSD_5A_4CH_04",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4897_PZM_B_HSD_5A_4CH_05",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4897_PZM_B_HSD_5A_4CH_06",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4897_PZM_B_HSD_5A_4CH_07",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4897_PZM_B_HSD_5A_4CH_08",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4897_PZM_B_HSD_5A_4CH_09",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4897_PZM_B_HSD_5A_4CH_10",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4897_PZM_B_HSD_5A_4CH_11",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4897_PZM_B_HSD_5A_4CH_12",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4897_PZM_B_HSD_5A_4CH_13",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4897_PZM_B_HSD_5A_4CH_14",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4897_PZM_B_HSD_5A_4CH_15",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4897_PZM_B_HSD_5A_4CH_16",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4897_PZM_B_HSD_8A_2CH_01",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4897_PZM_B_HSD_8A_2CH_02",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4897_PZM_B_HSD_8A_2CH_03",
+                            "continue_on_error": true,
+                            "skip": false
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4897_PZM_B_HSD_8CH_01",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4897_PZM_B_HSD_8CH_02",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4897_PZM_B_HSD_8CH_03",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4897_PZM_B_HSD_20A_2CH_01",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4897_PZM_B_HSD_20A_2CH_02",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4897_PZM_B_HSD_20A_2CH_03",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4897_PZM_B_HSD_20A_2CH_04",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4897_PZM_B_HSD_20A_2CH_05",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4897_PZM_B_HSD_20A_2CH_06",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4897_PZM_B_HSD_20A_2CH_07",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4897_PZM_B_HSD_20A_2CH_08",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4897_PZM_B_HSD_30A_01",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4897_PZM_B_HSD_30A_02",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4897_PZM_B_HSD_30A_03",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4897_PZM_B_HSD_30A_04",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4897_PZM_B_HSD_30A_07",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4897_PZM_B_HSD_90A_01",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4897_PZM_B_HSD_90A_02",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4897_PZM_B_HSD_90A_03",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4897_PZM_B_HSD_120A_01",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4897_PZM_B_HSD_120A_02",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4897_PZM_B_LIN_4CH_01",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4897_PZM_B_MSDI_01",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4897_PZM_B_PLC_01",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4897_PZM_B_PMIC_01",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4897_PZM_B_PSI5_2CH_01",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4897_PZM_B_U_SECUREELEMENT",
+                            "continue_on_error": true
+                        }
+                    ],
+                    "continue_on_error": true
+                },
+                {
+                    "type": "subsequence",
+                    "name": "SpiCheckWithWrite Tests",
+                    "parallel": true,
+                    "collection": [
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4898_PZM_B_IOX_01",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4898_PZM_B_IOX_02",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4898_PZM_B_IOX_03",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4898_PZM_B_IOX_04",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4898_PZM_B_IOX_05",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4898_PZM_B_IOX_06",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4898_PZM_B_IOX_07",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4898_PZM_B_IOX_08",
+                            "continue_on_error": true
+                        }
+                    ],
+                    "continue_on_error": true
+                },
+                {
+                    "type": "subsequence",
+                    "name": "ReadThermistorTemp Tests",
+                    "parallel": true,
+                    "collection": [
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4991_PZM_B_HSD_501_NTC",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4991_PZM_B_HSD_502_NTC",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4991_PZM_B_HSD_503_NTC",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4991_PZM_B_HSD_504_NTC",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4991_PZM_B_HSD_507_NTC",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4991_PZM_B_HSD_520_NTC",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4991_PZM_B_HSD_521_NTC",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4991_PZM_B_HSD_522_NTC",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4991_PZM_B_HSD_530_NTC",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4991_PZM_B_HSD_531_NTC",
+                            "continue_on_error": true
+                        }
+                    ],
+                    "continue_on_error": true
+                },
+                {
+                    "type": "subsequence",
+                    "name": "SentSupplyVoltageCheck Tests",
+                    "parallel": true,
+                    "collection": [
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4914_PZM_B_SENT_01",
+                            "continue_on_error": true
+                        },
+                        {
+                            "type": "test_case",
+                            "test_case_uid": "RVTESTREQ-4914_PZM_B_SENT_02",
+                            "continue_on_error": true
+                        }
+                    ],
+                    "continue_on_error": true
+                }
+            ]
+        }
+    ],
+    "teardown": {
+        "type": "subsequence",
+        "name": "Teardown Subsequence",
+        "collection": [
+            {
+                "type": "test_case",
+                "test_case_name": "uds_disconnect",
+                "continue_on_error": true
+            },
+            {
+                "type": "test_case",
+                "test_case_name": "power_off_ecu",
+                "continue_on_error": true
+            }
+        ],
+        "continue_on_error": true
+    }
+}
