@@ -68,7 +68,7 @@
         },
         "low_temp_test": {
             "timing": "parallel",
-            "start_delay_s": 300,
+            "start_delay_s": 0,
             "loop": false,
             "dut_voltage": [
                 9,
@@ -100,7 +100,7 @@
         },
         "high_temp_test": {
             "timing": "parallel",
-            "start_delay_s": 300,
+            "start_delay_s": 0,
             "loop": false,
             "dut_voltage": 16,
             "functions": [
