@@ -23,7 +23,7 @@
     "simulate_chamber": false,
     "chamber_probe_timeout_s": 3,
     "dry_run": false,
-    "bridge": "http://localhost:8080/v1",
+    "bridge": "https://localhost:8443/v1",
     "component": "vw_zonals/socket0/pzm_sequencer",
     "operator": "0611311",
     "limits_file": "limits.json",

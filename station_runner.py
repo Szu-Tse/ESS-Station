@@ -30,7 +30,7 @@ loop: true  (只對 parallel 有效) 測項跑完若恆溫箱步驟還沒結束�
                      (沒填就用 schedule 裡出現過的所有 param json，去除重複)，電壓用最上方的 dut_voltage
 """
 
-__version__ = "2026.10.29"   # ESS_STATION.py 會檢查，檔案要一起更新
+__version__ = "2026.11.26"   # ESS_STATION.py 會檢查，檔案要一起更新
 
 import json
 import os
@@ -53,6 +53,26 @@ _NEEDED = ("RasBridge", "RasError", "precheck", "stage_sequence", "stage_limits"
 if getattr(rr, "__version__", None) != REQUIRES_RR or not all(hasattr(rr, a) for a in _NEEDED):
     raise ImportError(f"run_ras_sequence.py {getattr(rr, '__version__', 'none')} loaded from {rr.__file__}, "
                       f"need {REQUIRES_RR}. Put the matching run_ras_sequence.py next to station_runner.py.")
+
+
+
+def setup_bridge_transport(url):
+    """
+    bridge 連線設定 (不修改客人的 run_ras_sequence.py)：
+      - https：IOManager 用自簽憑證 (等同 curl -k)，不驗證憑證
+      - localhost / 127.0.0.1：不經過 Windows / 環境變數的 proxy，避免被 proxy 擋掉
+    """
+    import ssl
+    import urllib.parse
+    import urllib.request
+    u = urllib.parse.urlparse(str(url))
+    handlers = []
+    if u.scheme.lower() == "https":
+        handlers.append(urllib.request.HTTPSHandler(context=ssl._create_unverified_context()))
+    if (u.hostname or "").lower() in ("localhost", "127.0.0.1", "::1"):
+        handlers.append(urllib.request.ProxyHandler({}))
+    urllib.request.install_opener(urllib.request.build_opener(*handlers))
+
 
 # (method name in ChamberController / profile key / schedule key, display name)
 STEPS = [
@@ -86,7 +106,7 @@ DEFAULT_SCHEDULE = {
     "simulate_chamber": False,
     "chamber_probe_timeout_s": 3,
     "dry_run": False,
-    "bridge": "http://localhost:8080/v1",
+    "bridge": "https://localhost:8443/v1",
     "component": "vw_zonals/socket0/pzm_sequencer",
     "operator": "IEC",
     "limits_file": "pzm_limits.json",
@@ -783,6 +803,7 @@ class StationRunner:
         self.last_merged, self.last_overall = None, None
         self.sn = sn
         self.t_begin = datetime.now()
+        setup_bridge_transport(self.cfg("bridge"))
         self.ras = rr.RasBridge(self.cfg("bridge"), self.cfg("component"))
         # 在第一個 StartSequence 之前就開始監看，避免漏掉事件
         self.watcher = CustomerLogWatcher(self.cfg("customer_log_dir", ""),
