@@ -86,21 +86,6 @@ STEPS = [
 ]
 
 DEFAULT_SCHEDULE = {
-    "_help": [
-        "functions: split param json files (file name relative to param_dir, or a full path). Entry can be a string or {\"name\": \"...\", \"skip\": true}.",
-        "dut_voltage (top): used when the chamber is not reachable, and for any step without its own dut_voltage.",
-        "dut_voltage (step): DUT input voltage for every param json in that chamber step. A list, e.g. [9, 14], runs all functions once per voltage.",
-        "functions entry dut_voltage: {\"name\": \"x.json\", \"dut_voltage\": 9} runs that param json only at its own voltage (a list = once per voltage).",
-        "checkpoints (ramp_down / ramp_up / return_ambient): [{\"name\": \"Checkpoint 1\", \"temp\": -10, \"dut_voltage\": 14, \"soak_min\": 0, \"tolerance\": 1.0, \"functions\": [...]}] - the ramp is split at each temp (same K/min); the chamber holds there, waits for actual temp, soaks, runs the checkpoint functions, then continues.",
-        "timing: 'parallel' = run while the chamber step runs (after start_delay_s); 'after' = run after the chamber step finishes.",
-        "loop: true = (parallel only) repeat the functions until the chamber step finishes.",
-        "The next chamber step starts only after both the chamber step and its tests are done.",
-        "If the chamber cannot be reached, standalone_functions run in order (empty = every param json used in schedule, duplicates removed) at the top dut_voltage.",
-        "customer_log_dir: folder where the station writes its result log (e.g. ..._PASS.json). Item time = trigger -> log file appears.",
-        "customer_log_watch: 'auto' = watchdog file events (pip install watchdog) + full scan every fallback_scan_s s as backup; 'poll' = full scan every second.",
-        "Merged log: merged_log_dir/{sn}_{datetime}_{PASS|FAIL|ERROR}.json (ERROR > FAIL > PASS).",
-        "temp_log_interval_s: read chamber actual temperature every N s during the run (0 = off). Saved in the merged log (ess.temperature_log, ess.runs[].chamber_temp, chamber_temp_c on every test_case) and as {sn}_{datetime}_temperature.csv (temp_log_csv)."
-    ],
     "chamber_ip": "192.168.121.100",
     "chamber_port": 2049,
     "simulate_chamber": False,
