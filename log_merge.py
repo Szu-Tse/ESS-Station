@@ -14,7 +14,7 @@ station_runner.py 每輪測試結束會自動呼叫；也可以手動合併現�
     python log_merge.py C:\\logs\\2026-10-23 --sn 32F4907148HX21S7019 -o merged
 """
 
-__version__ = "2026.11.26"   # ESS_STATION.py 會檢查，檔案要一起更新
+__version__ = "2026.11.26b"   # ESS_STATION.py 會檢查，檔案要一起更新
 import argparse
 import glob
 import json

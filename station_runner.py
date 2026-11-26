@@ -30,7 +30,7 @@ loop: true  (只對 parallel 有效) 測項跑完若恆溫箱步驟還沒結束�
                      (沒填就用 schedule 裡出現過的所有 param json，去除重複)，電壓用最上方的 dut_voltage
 """
 
-__version__ = "2026.11.26"   # ESS_STATION.py 會檢查，檔案要一起更新
+__version__ = "2026.11.26b"   # ESS_STATION.py 會檢查，檔案要一起更新
 
 import json
 import os
@@ -648,8 +648,10 @@ class StationRunner:
                     continue
                 # 升降溫中途的 checkpoint：分段升降溫 → 到點持溫跑 checkpoint 測項 → 繼续下一段
                 prev = None                     # None = chamber_profile 的 start_temp / target_temp
-                for cp in cps:
-                    self._add_step(dict(common, name=f"{display} → {cp['temp']:g}°C",
+                # loop=false：ramp 的 functions 整段只跑一輪 (放在第一段)，後面的升降溫段不再重跑
+                later = dict(common, functions=[]) if not common["loop"] else common
+                for c_idx, cp in enumerate(cps):
+                    self._add_step(dict(common if c_idx == 0 else later, name=f"{display} → {cp['temp']:g}°C",
                                         chamber=("segment", prev, cp["temp"])))
                     prev = cp["temp"]
                     cp_volts = voltage_list(cp.get("dut_voltage"), volts)
@@ -658,7 +660,7 @@ class StationRunner:
                                     "functions": cp.get("functions", []), "voltages": cp_volts,
                                     "chamber": ("hold", cp["temp"], cp.get("soak_min", 0),
                                                 float(cp.get("tolerance", 1.0)))})
-                self._add_step(dict(common, name=f"{display} → end", chamber=("segment", prev, None)))
+                self._add_step(dict(later, name=f"{display} → end", chamber=("segment", prev, None)))
             self.param_file = self.param_dir.name
 
         for s_idx, step in enumerate(self.plan):

@@ -36,7 +36,7 @@
     "annotate_test_case_temp": true,
     "dut_voltage": 13.5,
     "standalone_functions": [
-        "ESS_00_all_tests.json"
+        "parametric_uid_sequence_eol.json"
     ],
     "schedule": {
         "initial_test": {
@@ -44,25 +44,15 @@
             "start_delay_s": 0,
             "loop": false,
             "dut_voltage": 14,
-            "functions": [
-                "ESS_18_ecu_boot_verification.json",
-                "ESS_19_pmic_wake_tests.json",
-                "ESS_02_can_echo_tests.json",
-                "ESS_03_lin_echo_tests.json",
-                "ESS_04_spi_check_tests.json"
-            ],
-            "_note": "Not in customer test doc (no test case): DTC Read"
+            "functions": []
         },
         "ramp_down": {
             "timing": "parallel",
             "start_delay_s": 0,
-            "loop": true,
+            "loop": false,
             "dut_voltage": 14,
             "functions": [
-                "ESS_02_can_echo_tests.json",
-                "ESS_03_lin_echo_tests.json",
-                "ESS_01_ethernet_tests.json",
-                "ESS_06_current_measurement_tests.json"
+                "v2_parametric_uid_rampdown_sequence_ess.json"
             ],
             "checkpoints": [
                 {
@@ -71,38 +61,10 @@
                     "dut_voltage": 14,
                     "soak_min": 0,
                     "functions": [
-                        "ESS_02_can_echo_tests.json",
-                        "ESS_03_lin_echo_tests.json",
-                        "ESS_01_ethernet_tests.json",
-                        "ESS_06_current_measurement_tests.json",
-                        "ESS_18_ecu_boot_verification.json",
-                        "ESS_19_pmic_wake_tests.json",
-                        "ESS_04_spi_check_tests.json",
-                        "ESS_07_power_rail_monitoring_tests.json",
-                        "ESS_08_pmic_status_tests.json",
-                        "ESS_09_driver_junction_temp_tests.json"
-                    ]
-                },
-                {
-                    "name": "Checkpoint 2",
-                    "temp": -20,
-                    "dut_voltage": 14,
-                    "soak_min": 0,
-                    "functions": [
-                        "ESS_02_can_echo_tests.json",
-                        "ESS_03_lin_echo_tests.json",
-                        "ESS_01_ethernet_tests.json",
-                        "ESS_06_current_measurement_tests.json",
-                        "ESS_18_ecu_boot_verification.json",
-                        "ESS_19_pmic_wake_tests.json",
-                        "ESS_04_spi_check_tests.json",
-                        "ESS_07_power_rail_monitoring_tests.json",
-                        "ESS_08_pmic_status_tests.json",
-                        "ESS_09_driver_junction_temp_tests.json"
+                        "v2_parametric_uid_Checkpoint1_sequence_ess.json"
                     ]
                 }
-            ],
-            "_note": "Not in customer test doc (no test case): Gateway Routing, DTC Monitoring (Ramp) / DTC Read (Checkpoint). CAN/LIN Traffic = echo tests"
+            ]
         },
         "low_temp_test": {
             "timing": "parallel",
@@ -113,29 +75,16 @@
                 14
             ],
             "functions": [
-                "ESS_18_ecu_boot_verification.json",
-                "ESS_19_pmic_wake_tests.json",
-                "ESS_02_can_echo_tests.json",
-                "ESS_01_ethernet_tests.json",
-                "ESS_03_lin_echo_tests.json",
-                "ESS_06_current_measurement_tests.json",
-                "ESS_04_spi_check_tests.json",
-                "ESS_07_power_rail_monitoring_tests.json",
-                "ESS_08_pmic_status_tests.json",
-                "ESS_09_driver_junction_temp_tests.json"
-            ],
-            "_note": "Not in customer test doc (no test case): Gateway Routing, DTC Read"
+                "v2_parametric_uid_LowTemp_sequence_ess.json"
+            ]
         },
         "ramp_up": {
             "timing": "parallel",
             "start_delay_s": 0,
-            "loop": true,
+            "loop": false,
             "dut_voltage": 14,
             "functions": [
-                "ESS_02_can_echo_tests.json",
-                "ESS_03_lin_echo_tests.json",
-                "ESS_01_ethernet_tests.json",
-                "ESS_06_current_measurement_tests.json"
+                "v2_parametric_uid_rampup_sequence_ess.json"
             ],
             "checkpoints": [
                 {
@@ -144,26 +93,10 @@
                     "dut_voltage": 14,
                     "soak_min": 0,
                     "functions": [
-                        "ESS_11_hsd_30a_90a_120a_output_outst_open_load_vnf1248f.json",
-                        "ESS_12_hsd_driver_diagnostic_register_vnf1248f.json",
-                        "ESS_13_hsd_fault_pin_tests.json",
-                        "ESS_14_hsd_diagnostic_latch_tests.json",
-                        "ESS_15_hsd_safe_state_hw_lock_off_tests.json",
-                        "ESS_16_hsd_limp_home_tests.json",
-                        "ESS_18_ecu_boot_verification.json",
-                        "ESS_19_pmic_wake_tests.json",
-                        "ESS_02_can_echo_tests.json",
-                        "ESS_01_ethernet_tests.json",
-                        "ESS_03_lin_echo_tests.json",
-                        "ESS_06_current_measurement_tests.json",
-                        "ESS_04_spi_check_tests.json",
-                        "ESS_07_power_rail_monitoring_tests.json",
-                        "ESS_08_pmic_status_tests.json",
-                        "ESS_09_driver_junction_temp_tests.json"
+                        "v2_parametric_uid_Checkpoint3_sequence_ess.json"
                     ]
                 }
-            ],
-            "_note": "Not in customer test doc (no test case): Gateway Routing, DTC Monitoring / DTC Read"
+            ]
         },
         "high_temp_test": {
             "timing": "parallel",
@@ -171,96 +104,24 @@
             "loop": false,
             "dut_voltage": 16,
             "functions": [
-                "ESS_20_hsd_30a_90a_120a_static_load_verification_vnf1248f.json",
-                "ESS_09_driver_junction_temp_tests.json",
-                "ESS_10_board_ntc_temp_tests.json",
-                "ESS_06_current_measurement_tests.json",
-                "ESS_11_hsd_30a_90a_120a_output_outst_open_load_vnf1248f.json",
-                "ESS_12_hsd_driver_diagnostic_register_vnf1248f.json",
-                "ESS_13_hsd_fault_pin_tests.json",
-                "ESS_14_hsd_diagnostic_latch_tests.json",
-                "ESS_15_hsd_safe_state_hw_lock_off_tests.json",
-                "ESS_16_hsd_limp_home_tests.json",
-                "ESS_18_ecu_boot_verification.json",
-                "ESS_19_pmic_wake_tests.json",
-                "ESS_02_can_echo_tests.json",
-                "ESS_01_ethernet_tests.json",
-                "ESS_03_lin_echo_tests.json",
-                "ESS_04_spi_check_tests.json",
-                "ESS_07_power_rail_monitoring_tests.json",
-                "ESS_08_pmic_status_tests.json"
-            ],
-            "_note": "Not in customer test doc (no test case): Gateway Routing, DTC Read"
+                "v2_parametric_uid_HighTemp_sequence_ess.json"
+            ]
         },
         "return_ambient": {
             "timing": "parallel",
             "start_delay_s": 0,
-            "loop": true,
+            "loop": false,
             "dut_voltage": 14,
             "functions": [
-                "ESS_02_can_echo_tests.json",
-                "ESS_03_lin_echo_tests.json",
-                "ESS_01_ethernet_tests.json",
-                "ESS_06_current_measurement_tests.json"
-            ],
-            "_note": "Not in customer test doc (no test case): Gateway Routing, DTC Monitoring"
+                "v2_parametric_uid_return_sequence_ess.json"
+            ]
         },
         "final_verification": {
             "timing": "after",
             "start_delay_s": 0,
             "loop": false,
             "dut_voltage": 14,
-            "functions": [
-                {
-                    "name": "ESS_18_ecu_boot_verification.json",
-                    "dut_voltage": 9
-                },
-                {
-                    "name": "ESS_19_pmic_wake_tests.json",
-                    "dut_voltage": 9
-                },
-                {
-                    "name": "ESS_02_can_echo_tests.json",
-                    "dut_voltage": 9
-                },
-                {
-                    "name": "ESS_03_lin_echo_tests.json",
-                    "dut_voltage": 9
-                },
-                {
-                    "name": "ESS_02_can_echo_tests.json",
-                    "dut_voltage": 14
-                },
-                {
-                    "name": "ESS_03_lin_echo_tests.json",
-                    "dut_voltage": 14
-                },
-                {
-                    "name": "ESS_01_ethernet_tests.json",
-                    "dut_voltage": 14
-                },
-                {
-                    "name": "ESS_04_spi_check_tests.json",
-                    "dut_voltage": 14
-                },
-                {
-                    "name": "ESS_20_hsd_30a_90a_120a_static_load_verification_vnf1248f.json",
-                    "dut_voltage": 14
-                },
-                {
-                    "name": "ESS_07_power_rail_monitoring_tests.json",
-                    "dut_voltage": 16
-                },
-                {
-                    "name": "ESS_08_pmic_status_tests.json",
-                    "dut_voltage": 16
-                },
-                {
-                    "name": "ESS_09_driver_junction_temp_tests.json",
-                    "dut_voltage": 16
-                }
-            ],
-            "_note": "Not in customer test doc (no test case): DTC Read (16V)"
+            "functions": []
         }
     }
 }
