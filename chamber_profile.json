@@ -1,0 +1,33 @@
+{
+    "initial_test": {
+        "temp": 25,
+        "duration": 0
+    },
+    "ramp_down": {
+        "start_temp": 25,
+        "target_temp": -40,
+        "duration": 25
+    },
+    "low_temp_test": {
+        "temp": -40,
+        "duration": 25
+    },
+    "ramp_up": {
+        "start_temp": -40,
+        "target_temp": 85,
+        "duration": 25
+    },
+    "high_temp_test": {
+        "temp": 85,
+        "duration": 25
+    },
+    "return_ambient": {
+        "start_temp": 85,
+        "target_temp": 25,
+        "duration": 25
+    },
+    "final_verification": {
+        "temp": 25,
+        "duration": 3
+    }
+}
