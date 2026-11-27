@@ -73,7 +73,7 @@ import customtkinter as ctk
 # 測項經 ras-https-bridge 執行：station_runner 會 import run_ras_sequence.py (需放在同一資料夾)
 # 版本檢查：ESS_STATION.py 與 station_runner.py / route_check.py / log_merge.py 必須是同一版，
 # 只換其中一個檔案會用到舊邏輯 (例如 dut_voltage 清單會出現 float() ... not list)
-APP_VERSION = "2026.11.26b"
+APP_VERSION = "2026.11.26c"
 
 
 def _check_versions():

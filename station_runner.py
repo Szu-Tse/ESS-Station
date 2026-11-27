@@ -30,7 +30,7 @@ loop: true  (只對 parallel 有效) 測項跑完若恆溫箱步驟還沒結束�
                      (沒填就用 schedule 裡出現過的所有 param json，去除重複)，電壓用最上方的 dut_voltage
 """
 
-__version__ = "2026.11.26b"   # ESS_STATION.py 會檢查，檔案要一起更新
+__version__ = "2026.11.26c"   # ESS_STATION.py 會檢查，檔案要一起更新
 
 import json
 import os
@@ -56,10 +56,11 @@ if getattr(rr, "__version__", None) != REQUIRES_RR or not all(hasattr(rr, a) for
 
 
 
-def setup_bridge_transport(url):
+def setup_bridge_transport(url, cafile=""):
     """
     bridge 連線設定 (不修改客人的 run_ras_sequence.py)：
-      - https：IOManager 用自簽憑證 (等同 curl -k)，不驗證憑證
+      - https：bridge 用自簽憑證。有填 bridge_cafile (bridge 資料夾的 tls\\bridge-cert.pem) 就驗證憑證，
+        沒填就不驗證 (等同 curl -k)
       - localhost / 127.0.0.1：不經過 Windows / 環境變數的 proxy，避免被 proxy 擋掉
     """
     import ssl
@@ -68,10 +69,61 @@ def setup_bridge_transport(url):
     u = urllib.parse.urlparse(str(url))
     handlers = []
     if u.scheme.lower() == "https":
-        handlers.append(urllib.request.HTTPSHandler(context=ssl._create_unverified_context()))
+        cafile = str(cafile or "").strip()
+        if cafile:
+            if not Path(cafile).is_file():
+                raise RuntimeError(f"bridge_cafile not found: {cafile} "
+                                   "(the bridge writes tls\\bridge-cert.pem in the folder it was started from)")
+            ctx = ssl.create_default_context(cafile=cafile)
+        else:
+            ctx = ssl._create_unverified_context()
+        handlers.append(urllib.request.HTTPSHandler(context=ctx))
     if (u.hostname or "").lower() in ("localhost", "127.0.0.1", "::1"):
         handlers.append(urllib.request.ProxyHandler({}))
     urllib.request.install_opener(urllib.request.build_opener(*handlers))
+
+
+SEQUENCER_RE = re.compile(r"^[\w-]+/socket\d+/\w+_sequencer(-\w+)?$")
+
+
+def bridge_precheck(ras, bridge, component):
+    """
+    precheck (isConnected / isSequenceRunning)；失敗時再查 IOManager/enumerateComponents，
+    把原因翻成看得懂的訊息 (文件 SIQ-MTE-TPR-00005 5.4.10 / 5.5)
+    """
+    try:
+        rr.precheck(ras)
+        return
+    except Exception as e:
+        first = e
+    msg = str(first)
+    low = msg.lower()
+    if "already running" in low:
+        raise RuntimeError(f"{msg}\n -> 另一個程式 (LTA Tester UI / Launcher) 正在跑 sequence，等它結束或在那邊 Abort")
+    if isinstance(first, OSError) or "refused" in low or "timed out" in low or "urlopen error" in low:
+        if "certificate" in low or "ssl" in low:
+            hint = ("TLS 憑證錯誤：bridge_cafile 要指到「啟動 bridge 的資料夾」裡的 tls\\bridge-cert.pem，"
+                    "或把 bridge_cafile 清空 (不驗證憑證)")
+        else:
+            hint = (f"連不到 bridge {bridge}：\n"
+                    "  1. 先開 RAS / LTA Tester，再用 Launcher 的 launch.bat 啟動 ras-https-bridge.exe (視窗要保持開著)\n"
+                    "  2. 確認 port 8443 沒被其他程式佔用，看 ras-https-bridge-logs\\ 的錯誤\n"
+                    "  3. 手動測：curl.exe -k https://localhost:8443/v1/IOManager/enumerateComponents")
+        raise RuntimeError(f"{msg}\n -> {hint}") from first
+    # bridge 有回應，但 sequencer 有問題：列出這台 tester 上的 sequencer
+    try:
+        base = str(bridge).rstrip("/")
+        names = rr.RasBridge(base, "IOManager", timeout_s=30).call("enumerateComponents") or []
+        seqs = [n for n in names if isinstance(n, str) and SEQUENCER_RE.match(n)]
+    except Exception as e2:
+        raise RuntimeError(f"{msg}\n -> IOManager/enumerateComponents 也失敗：{e2}\n"
+                           "    確認 RAS / LTA Tester 有在跑 (bridge 要連到 MQTT 127.0.0.1:5001)") from first
+    if component.strip("/") not in names:
+        raise RuntimeError(f"{msg}\n -> component {component!r} 不在這台 tester 上。"
+                           f"可用的 sequencer：{', '.join(seqs) or '(沒有)'}\n"
+                           "    把 station_schedule.json 的 component 改成上面其中一個") from first
+    raise RuntimeError(f"{msg}\n -> {component} 有在清單裡但沒連上 (isConnected false)：檢查 RAS / LTA Tester "
+                       "與 sequencer 套件是否已啟動") from first
 
 
 # (method name in ChamberController / profile key / schedule key, display name)
@@ -92,6 +144,7 @@ DEFAULT_SCHEDULE = {
     "chamber_probe_timeout_s": 3,
     "dry_run": False,
     "bridge": "https://localhost:8443/v1",
+    "bridge_cafile": "",
     "component": "vw_zonals/socket0/pzm_sequencer",
     "operator": "IEC",
     "limits_file": "pzm_limits.json",
@@ -790,7 +843,7 @@ class StationRunner:
         self.last_merged, self.last_overall = None, None
         self.sn = sn
         self.t_begin = datetime.now()
-        setup_bridge_transport(self.cfg("bridge"))
+        setup_bridge_transport(self.cfg("bridge"), self.cfg("bridge_cafile", ""))
         self.ras = rr.RasBridge(self.cfg("bridge"), self.cfg("component"))
         # 在第一個 StartSequence 之前就開始監看，避免漏掉事件
         self.watcher = CustomerLogWatcher(self.cfg("customer_log_dir", ""),
@@ -831,7 +884,7 @@ class StationRunner:
             controller = ChamberController(ip=self.chamber_ip, port=self.chamber_port)
         if has_tests and not self.cfg("dry_run"):
             self.emit(("status", f"SN: {sn}  |  Checking sequencer..."))
-            rr.precheck(self.ras)
+            bridge_precheck(self.ras, self.cfg("bridge"), self.cfg("component"))
         connected = False
         try:
             self.emit(("status", f"SN: {sn}  |  Connecting to chamber..."))
@@ -869,7 +922,7 @@ class StationRunner:
                                "(standalone_functions / schedule functions are empty)")
         if not self.cfg("dry_run"):
             self.emit(("status", f"SN: {sn}  |  No chamber  |  Checking sequencer..."))
-            rr.precheck(self.ras)
+            bridge_precheck(self.ras, self.cfg("bridge"), self.cfg("component"))
         self.emit(("chamber_start", 0, time.monotonic()))
         self._run_tests(0, step, threading.Event(), sn)
         if self.abort.is_set():
