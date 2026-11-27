@@ -47,12 +47,23 @@ from log_merge import (norm_outcome, overall, build_merged, write_merged, load_l
                        write_temp_csv,
                        safe_name as _safe)
 
-REQUIRES_RR = "0.4.0"
+REQUIRES_RR = "0.4.0"   # 最低版本；Launcher 附的較新版 (例如 0.6.6) 只要函式都在也可以用
 _NEEDED = ("RasBridge", "RasError", "precheck", "stage_sequence", "stage_limits", "verify",
            "set_voltage", "start_raw", "guid_params")
-if getattr(rr, "__version__", None) != REQUIRES_RR or not all(hasattr(rr, a) for a in _NEEDED):
+
+
+def _ver(v):
+    try:
+        return tuple(int(x) for x in str(v).split(".")[:3])
+    except ValueError:
+        return (0,)
+
+
+_missing = [a for a in _NEEDED if not hasattr(rr, a)]
+if _ver(getattr(rr, "__version__", "0")) < _ver(REQUIRES_RR) or _missing:
     raise ImportError(f"run_ras_sequence.py {getattr(rr, '__version__', 'none')} loaded from {rr.__file__}, "
-                      f"need {REQUIRES_RR}. Put the matching run_ras_sequence.py next to station_runner.py.")
+                      f"need >= {REQUIRES_RR}" + (f" (missing: {', '.join(_missing)})" if _missing else "")
+                      + ". Put the matching run_ras_sequence.py next to station_runner.py.")
 
 
 
