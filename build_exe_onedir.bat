@@ -53,8 +53,9 @@ if exist "limits.json" copy /y "limits.json" "%OUT%\" >nul
 if exist "pzm_limits.json" copy /y "pzm_limits.json" "%OUT%\" >nul
 if exist "params" xcopy /e /i /y /q "params" "%OUT%\params" >nul
 echo === Zipping for transfer ===
-powershell -NoProfile -Command "Compress-Archive -Path 'release\ESS_STATION' -DestinationPath 'release\ESS_STATION.zip' -Force"
-if errorlevel 1 goto :fail
+REM antivirus / indexing may still hold a just-copied file: wait and retry up to 5 times
+powershell -NoProfile -Command "$ok=$false; for($i=1;$i -le 5 -and -not $ok;$i++){ Start-Sleep -Seconds 3; try { Compress-Archive -Path 'release\ESS_STATION' -DestinationPath 'release\ESS_STATION.zip' -Force -ErrorAction Stop; $ok=$true } catch { Write-Host ('  zip attempt '+$i+' failed: '+$_.Exception.Message) } }; if(-not $ok){ exit 1 }"
+if errorlevel 1 goto :zipfail
 
 echo.
 echo ===== DONE =====
@@ -62,6 +63,14 @@ echo %~dp0%OUT%\ESS_STATION.exe
 echo Copy release\ESS_STATION.zip to the other PC and extract it there
 echo (keep the _internal folder next to ESS_STATION.exe).
 echo json settings / params / logs are read from the exe folder - edit them there, no rebuild needed.
+goto :end
+
+:zipfail
+echo.
+echo [WARN] the exe was built, but release\ESS_STATION.zip could not be created
+echo        (a file was locked by another program, usually antivirus scanning).
+echo        Run this bat again, or zip the folder release\ESS_STATION yourself
+echo        (right click - Send to - Compressed folder).
 goto :end
 
 :nopython
