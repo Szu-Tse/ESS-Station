@@ -39,6 +39,7 @@ if exist "%OUT%" rmdir /s /q "%OUT%"
 xcopy /e /i /y /q dist\ESS_STATION_debug "%OUT%" >nul || goto :fail
 copy /y station_schedule.json "%OUT%\" >nul
 if exist chamber_profile.json copy /y chamber_profile.json "%OUT%\" >nul
+if exist limits.json copy /y limits.json "%OUT%\" >nul
 if exist pzm_limits.json copy /y pzm_limits.json "%OUT%\" >nul
 if exist params xcopy /e /i /y /q params "%OUT%\params" >nul
 

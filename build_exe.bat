@@ -19,7 +19,7 @@ python --version
 
 REM ---- check files (no current-dir variable inside the loop, so a ")" in the path is safe) ----
 set "MISSING="
-for %%F in (ESS_STATION.py station_runner.py log_merge.py route_check.py run_ras_sequence.py chamber_control.py station_schedule.json ess.ico) do if not exist "%%~F" call set "MISSING=%%MISSING%% %%~F"
+for %%F in (ESS_STATION.py station_runner.py log_merge.py route_check.py run_ras_sequence.py chamber_control.py station_schedule.json limits.json ess.ico) do if not exist "%%~F" call set "MISSING=%%MISSING%% %%~F"
 if defined MISSING goto :missing
 
 echo === Installing build tools ===
