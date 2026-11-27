@@ -10,7 +10,7 @@
     "limits_file": "limits.json",
     "allow_missing_limits": false,
     "param_dir": "params",
-    "customer_log_dir": "",
+    "customer_log_dir": "D:/EOLLogFiles/pzm",
     "customer_log_recursive": true,
     "customer_log_watch": "auto",
     "fallback_scan_s": 30,
