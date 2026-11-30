@@ -30,7 +30,7 @@ loop: true  (只對 parallel 有效) 測項跑完若恆溫箱步驟還沒結束�
                      (沒填就用 schedule 裡出現過的所有 param json，去除重複)，電壓用最上方的 dut_voltage
 """
 
-__version__ = "2026.11.26c"   # ESS_STATION.py 會檢查，檔案要一起更新
+__version__ = "2026.11.30"   # ESS_STATION.py 會檢查，檔案要一起更新
 
 import json
 import os
@@ -110,31 +110,33 @@ def bridge_precheck(ras, bridge, component):
     msg = str(first)
     low = msg.lower()
     if "already running" in low:
-        raise RuntimeError(f"{msg}\n -> 另一個程式 (LTA Tester UI / Launcher) 正在跑 sequence，等它結束或在那邊 Abort")
+        raise RuntimeError(f"{msg}\n -> Another client (LTA Tester UI / Launcher) is running a sequence. "
+                           "Wait for it to finish or abort it there.")
     if isinstance(first, OSError) or "refused" in low or "timed out" in low or "urlopen error" in low:
         if "certificate" in low or "ssl" in low:
-            hint = ("TLS 憑證錯誤：bridge_cafile 要指到「啟動 bridge 的資料夾」裡的 tls\\bridge-cert.pem，"
-                    "或把 bridge_cafile 清空 (不驗證憑證)")
+            hint = ("TLS certificate error: bridge_cafile must point to tls\\bridge-cert.pem in the folder "
+                    "the bridge was started from, or leave bridge_cafile empty (no certificate check)")
         else:
-            hint = (f"連不到 bridge {bridge}：\n"
-                    "  1. 先開 RAS / LTA Tester，再用 Launcher 的 launch.bat 啟動 ras-https-bridge.exe (視窗要保持開著)\n"
-                    "  2. 確認 port 8443 沒被其他程式佔用，看 ras-https-bridge-logs\\ 的錯誤\n"
-                    "  3. 手動測：curl.exe -k https://localhost:8443/v1/IOManager/enumerateComponents")
+            hint = (f"Cannot reach the bridge at {bridge}:\n"
+                    "  1. Start RAS / LTA Tester first, then start ras-https-bridge.exe with the Launcher's "
+                    "launch.bat (keep its window open)\n"
+                    "  2. Make sure no other program uses port 8443; check ras-https-bridge-logs\\ for errors\n"
+                    "  3. Manual test: curl.exe -k https://localhost:8443/v1/IOManager/enumerateComponents")
         raise RuntimeError(f"{msg}\n -> {hint}") from first
-    # bridge 有回應，但 sequencer 有問題：列出這台 tester 上的 sequencer
+    # bridge answers, but the sequencer has a problem: list the sequencers on this tester
     try:
         base = str(bridge).rstrip("/")
         names = rr.RasBridge(base, "IOManager", timeout_s=30).call("enumerateComponents") or []
         seqs = [n for n in names if isinstance(n, str) and SEQUENCER_RE.match(n)]
     except Exception as e2:
-        raise RuntimeError(f"{msg}\n -> IOManager/enumerateComponents 也失敗：{e2}\n"
-                           "    確認 RAS / LTA Tester 有在跑 (bridge 要連到 MQTT 127.0.0.1:5001)") from first
+        raise RuntimeError(f"{msg}\n -> IOManager/enumerateComponents also failed: {e2}\n"
+                           "    Check that RAS / LTA Tester is running (the bridge needs MQTT 127.0.0.1:5001)") from first
     if component.strip("/") not in names:
-        raise RuntimeError(f"{msg}\n -> component {component!r} 不在這台 tester 上。"
-                           f"可用的 sequencer：{', '.join(seqs) or '(沒有)'}\n"
-                           "    把 station_schedule.json 的 component 改成上面其中一個") from first
-    raise RuntimeError(f"{msg}\n -> {component} 有在清單裡但沒連上 (isConnected false)：檢查 RAS / LTA Tester "
-                       "與 sequencer 套件是否已啟動") from first
+        raise RuntimeError(f"{msg}\n -> Component {component!r} is not on this tester. "
+                           f"Available sequencers: {', '.join(seqs) or '(none)'}\n"
+                           "    Set 'component' in station_schedule.json to one of them") from first
+    raise RuntimeError(f"{msg}\n -> {component} is listed but not connected (isConnected false): check that "
+                       "RAS / LTA Tester and the sequencer package are running") from first
 
 
 # (method name in ChamberController / profile key / schedule key, display name)

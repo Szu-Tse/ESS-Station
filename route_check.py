@@ -24,7 +24,7 @@ station_schedule.json：
 單獨測試：python route_check.py <SN> [station_schedule.json]
 """
 
-__version__ = "2026.11.26c"   # ESS_STATION.py 會檢查，檔案要一起更新
+__version__ = "2026.11.30"   # ESS_STATION.py 會檢查，檔案要一起更新
 import json
 import os
 import subprocess
