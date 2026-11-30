@@ -52,6 +52,8 @@ if exist "chamber_profile.json" copy /y "chamber_profile.json" "%OUT%\" >nul
 if exist "limits.json" copy /y "limits.json" "%OUT%\" >nul
 if exist "pzm_limits.json" copy /y "pzm_limits.json" "%OUT%\" >nul
 if exist "params" xcopy /e /i /y /q "params" "%OUT%\params" >nul
+if exist "bridge_check.bat" copy /y "bridge_check.bat" "%OUT%\" >nul
+if exist "bridge_check.ps1" copy /y "bridge_check.ps1" "%OUT%\" >nul
 
 echo.
 echo ===== DONE =====

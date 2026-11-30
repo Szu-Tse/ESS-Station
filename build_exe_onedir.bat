@@ -52,6 +52,8 @@ if exist "chamber_profile.json" copy /y "chamber_profile.json" "%OUT%\" >nul
 if exist "limits.json" copy /y "limits.json" "%OUT%\" >nul
 if exist "pzm_limits.json" copy /y "pzm_limits.json" "%OUT%\" >nul
 if exist "params" xcopy /e /i /y /q "params" "%OUT%\params" >nul
+if exist "bridge_check.bat" copy /y "bridge_check.bat" "%OUT%\" >nul
+if exist "bridge_check.ps1" copy /y "bridge_check.ps1" "%OUT%\" >nul
 echo === Zipping for transfer ===
 REM antivirus / indexing may still hold a just-copied file: wait and retry up to 5 times
 powershell -NoProfile -Command "$ok=$false; for($i=1;$i -le 5 -and -not $ok;$i++){ Start-Sleep -Seconds 3; try { Compress-Archive -Path 'release\ESS_STATION' -DestinationPath 'release\ESS_STATION.zip' -Force -ErrorAction Stop; $ok=$true } catch { Write-Host ('  zip attempt '+$i+' failed: '+$_.Exception.Message) } }; if(-not $ok){ exit 1 }"
