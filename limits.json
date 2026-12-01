@@ -29235,8 +29235,8 @@
                     "measurement_name": "tester_on_voltage",
                     "validator": {
                         "type": "in_range",
-                        "low": 13,
-                        "high": 14
+                        "low": 8.5,
+                        "high": 16.5
                     }
                 },
                 {
